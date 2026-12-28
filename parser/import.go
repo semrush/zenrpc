@@ -36,7 +36,11 @@ func uniqueImports(in []*ast.ImportSpec) (out []*ast.ImportSpec) {
 // filterImports filter imports by namespace in structs
 func filterImports(in []*ast.ImportSpec, names map[string]struct{}) (out []*ast.ImportSpec) {
 	for _, i := range in {
-		name, _ := importNameOrAliasAndPath(i)
+		name, path := importNameOrAliasAndPath(i)
+		// The service template already imports encoding/json as json.
+		if path == "encoding/json" && name == "json" {
+			continue
+		}
 		if _, ok := names[name]; ok {
 			out = append(out, i)
 		}
