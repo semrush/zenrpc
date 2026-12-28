@@ -72,11 +72,12 @@ func (s *Struct) parse(pi *PackageInfo) error {
 			continue
 		}
 
-		smdType, itemType := parseSMDType(field.Type)
+		schemaType := pi.schemaExpr(field.Type, s.Namespace)
+		smdType, itemType := parseSMDType(schemaType)
 
 		var ref string
 		// parse field with struct type
-		if internalS := parseStruct(field.Type); internalS != nil {
+		if internalS := parseStruct(schemaType); internalS != nil {
 			// set right namespace for struct from another package
 			if internalS.Namespace == "." && s.Namespace != "." {
 				internalS.Namespace = s.Namespace
