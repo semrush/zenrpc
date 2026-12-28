@@ -74,6 +74,17 @@ type JSONSchema struct {
 	Items       map[string]string     `json:"items,omitempty"`
 }
 
+// Default encodes a parameter default for SMD. Values that cannot be
+// represented in JSON are omitted from the schema.
+func Default(value interface{}) *json.RawMessage {
+	data, err := json.Marshal(value)
+	if err != nil {
+		return nil
+	}
+	raw := json.RawMessage(data)
+	return &raw
+}
+
 type Property struct {
 	Type        string                `json:"type,omitempty"`
 	Description string                `json:"description,omitempty"`

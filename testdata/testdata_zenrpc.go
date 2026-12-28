@@ -285,6 +285,7 @@ func (ArithService) SMD() smd.ServiceInfo {
 					{
 						Name:        "exp",
 						Optional:    true,
+						Default:     smd.Default((float64)(2)),
 						Description: `exponent could be empty`,
 						Type:        smd.Float,
 					},
@@ -310,6 +311,7 @@ func (ArithService) SMD() smd.ServiceInfo {
 					{
 						Name:        "array",
 						Optional:    true,
+						Default:     smd.Default(([]float64)([]float64{1, 2, 4})),
 						Description: ``,
 						Type:        smd.Array,
 						Items: map[string]string{
@@ -864,12 +866,14 @@ func (PhoneBook) SMD() smd.ServiceInfo {
 					{
 						Name:        "page",
 						Optional:    true,
+						Default:     smd.Default((int)(0)),
 						Description: `current page`,
 						Type:        smd.Integer,
 					},
 					{
 						Name:        "count",
 						Optional:    true,
+						Default:     smd.Default((int)(50)),
 						Description: `page size`,
 						Type:        smd.Integer,
 					},
@@ -1213,6 +1217,7 @@ func (PhoneBook) SMD() smd.ServiceInfo {
 					{
 						Name:        "replace",
 						Optional:    true,
+						Default:     smd.Default((bool)(false)),
 						Description: `update person if exist`,
 						Type:        smd.Boolean,
 					},
@@ -1233,6 +1238,7 @@ func (PhoneBook) SMD() smd.ServiceInfo {
 					{
 						Name:        "str",
 						Optional:    true,
+						Default:     smd.Default((string)("hello world")),
 						Description: ``,
 						Type:        smd.String,
 					},
@@ -1430,6 +1436,7 @@ func (PrintService) SMD() smd.ServiceInfo {
 					{
 						Name:        "s",
 						Optional:    true,
+						Default:     smd.Default((string)("test")),
 						Description: ``,
 						Type:        smd.String,
 					},
@@ -1446,6 +1453,7 @@ func (PrintService) SMD() smd.ServiceInfo {
 					{
 						Name:        "s",
 						Optional:    true,
+						Default:     smd.Default((string)("test")),
 						Description: ``,
 						Type:        smd.String,
 					},

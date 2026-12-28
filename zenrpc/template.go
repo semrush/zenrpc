@@ -86,7 +86,7 @@ var RPC = struct {
 		return smd.ServiceInfo{
 			Description: ` + "`{{.Description}}`" + `,
 			Methods: map[string]smd.Service{ 
-				{{- range .Methods }}
+				{{- range $method := .Methods }}
 					"{{.Name}}": {
 						Description: ` + "`{{.Description}}`" + `,
 						Parameters: []smd.JSONSchema{ 
@@ -94,6 +94,11 @@ var RPC = struct {
 							{
 								Name: "{{.Name}}",
 								Optional: {{or .HasStar .HasDefaultValue}},
+								{{- if .HasDefaultValue }}
+								{{- with index $method.DefaultValues .Name }}
+								Default: smd.Default(({{.Type}})({{.Value}})),
+								{{- end }}
+								{{- end }}
 								Description: ` + "`{{.Description}}`" + `,
 								{{template "smdType" .SMDType}}
 								{{- if and (eq .SMDType.Type "Object") (ne .SMDType.Ref "")}}
