@@ -407,10 +407,11 @@ func (m *Method) parseArguments(pi *PackageInfo, fdecl *ast.FuncDecl, serviceNam
 		}
 
 		hasStar := hasStar(typeName) // check for pointer
-		smdType, itemType := parseSMDType(field.Type)
+		schemaType := pi.schemaExpr(field.Type, ".")
+		smdType, itemType := parseSMDType(schemaType)
 
 		// find and save struct
-		s := parseStruct(field.Type)
+		s := parseStruct(schemaType)
 		var ref string
 		if s != nil {
 			ref = s.Name
@@ -497,10 +498,11 @@ func (m *Method) parseReturns(pi *PackageInfo, fdecl *ast.FuncDecl, serviceNames
 		}
 
 		hasStar := hasStar(typeName) // check for pointer
-		smdType, itemType := parseSMDType(field.Type)
+		schemaType := pi.schemaExpr(field.Type, ".")
+		smdType, itemType := parseSMDType(schemaType)
 
 		// find and save struct
-		s := parseStruct(field.Type)
+		s := parseStruct(schemaType)
 		var ref string
 		if s != nil {
 			ref = s.Name
@@ -671,6 +673,36 @@ func parseType(expr ast.Expr) string {
 	default:
 		return ""
 	}
+}
+
+// schemaExpr resolves named primitives for SMD without changing the Go type
+// used in method signatures. Declarations may live in another source file.
+func (pi *PackageInfo) schemaExpr(expr ast.Expr, namespace string) ast.Expr {
+	switch v := expr.(type) {
+	case *ast.StarExpr:
+		return pi.schemaExpr(v.X, namespace)
+	case *ast.ArrayType:
+		array := *v
+		array.Elt = pi.schemaExpr(v.Elt, namespace)
+		return &array
+	case *ast.Ident:
+		for _, scope := range pi.Scopes[namespace] {
+			if scope == nil {
+				continue
+			}
+			obj := scope.Lookup(v.Name)
+			if obj == nil {
+				continue
+			}
+			if spec, ok := obj.Decl.(*ast.TypeSpec); ok {
+				if base, ok := spec.Type.(*ast.Ident); ok && parseStruct(base) == nil {
+					return base
+				}
+			}
+			break
+		}
+	}
+	return expr
 }
 
 // Returned value will be used as smd.{Value} variable from smd package
