@@ -51,7 +51,7 @@ type Service struct {
 	Parameters []JSONSchema `json:"parameters"`
 
 	// Returns indicates the expected type of value returned from the method call.
-	// This value of this property should follow JSON Schema type definition.
+	// The value of this property should follow JSON Schema type definition.
 	Returns JSONSchema `json:"returns"`
 
 	// Errors describes error codes from JSON-RPC 2.0 Specification

@@ -14,7 +14,7 @@ type Printer interface {
 	Printf(string, ...interface{})
 }
 
-// ServeHTTP process JSON-RPC 2.0 requests via HTTP.
+// ServeHTTP processes JSON-RPC 2.0 requests via HTTP.
 // http://www.simple-is-better.org/json-rpc/transport_http.html
 func (s Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	// check for CORS GET & POST requests

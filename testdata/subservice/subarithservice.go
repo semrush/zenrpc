@@ -39,7 +39,7 @@ func (SubArithService) DoSomethingWithPoint(p model.Point) model.Point {
 	return p
 }
 
-// Multiply multiples two digits and returns result.
+// Multiply multiplies two digits and returns result.
 func (as SubArithService) Multiply(a, b int) int {
 	return a * b
 }

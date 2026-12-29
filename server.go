@@ -48,7 +48,7 @@ type Invoker interface {
 	SMD() smd.ServiceInfo
 }
 
-// Service is as struct for discovering JSON-RPC 2.0 services for zenrpc generator cmd.
+// Service is a struct for discovering JSON-RPC 2.0 services for zenrpc generator cmd.
 type Service struct{}
 
 // Options is options for JSON-RPC 2.0 Server.
@@ -85,7 +85,7 @@ type Server struct {
 
 // NewServer returns new JSON-RPC 2.0 Server.
 func NewServer(opts Options) Server {
-	// For safety reasons we do not allowing to much requests in batch
+	// For safety reasons we do not allow too many requests in batch
 	if opts.BatchMaxLen == 0 {
 		opts.BatchMaxLen = defaultBatchMaxLen
 	}
@@ -128,13 +128,13 @@ func (s *Server) SetLogger(printer Printer) {
 	s.logger = printer
 }
 
-// process process JSON-RPC 2.0 message, invokes correct method for namespace and returns JSON-RPC 2.0 Response.
+// process processes JSON-RPC 2.0 message, invokes correct method for namespace and returns JSON-RPC 2.0 Response.
 func (s *Server) process(ctx context.Context, message json.RawMessage) interface{} {
 	var requests []Request
 	// parsing batch requests
 	batch := IsArray(message)
 
-	// making not batch request looks like batch to simplify further code
+	// making not batch request look like batch to simplify further code
 	if !batch {
 		message = append(append([]byte{'['}, message...), ']')
 	}
@@ -144,7 +144,7 @@ func (s *Server) process(ctx context.Context, message json.RawMessage) interface
 		return NewResponseError(nil, ParseError, "", nil)
 	}
 
-	// if there no requests to process
+	// if there are no requests to process
 	if len(requests) == 0 {
 		return NewResponseError(nil, InvalidRequest, "", nil)
 	} else if len(requests) > s.options.BatchMaxLen {
@@ -164,7 +164,7 @@ func (s *Server) process(ctx context.Context, message json.RawMessage) interface
 	return nil
 }
 
-// processBatch process batch requests with context.
+// processBatch processes batch requests with context.
 func (s Server) processBatch(ctx context.Context, requests []Request) []Response {
 	reqLen := len(requests)
 
@@ -247,7 +247,7 @@ func (s Server) processRequest(ctx context.Context, req Request) Response {
 	return resp
 }
 
-// Do process JSON-RPC 2.0 request, invokes correct method for namespace and returns JSON-RPC 2.0 Response or marshaller error.
+// Do processes JSON-RPC 2.0 request, invokes correct method for namespace and returns JSON-RPC 2.0 Response or marshaller error.
 func (s Server) Do(ctx context.Context, req []byte) ([]byte, error) {
 	return json.Marshal(s.process(ctx, req))
 }
@@ -285,7 +285,7 @@ func (s Server) SMD() smd.Schema {
 	return sch
 }
 
-// IsArray checks json message if it array or object.
+// IsArray checks json message if it is array or object.
 func IsArray(message json.RawMessage) bool {
 	for _, b := range message {
 		if unicode.IsSpace(rune(b)) {

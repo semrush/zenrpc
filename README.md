@@ -10,10 +10,10 @@ It's built on top of `go generate` instead of reflection.
 ```Service is struct with RPC methods, service represents RPC namespace.```
 
   1. Install zenrpc generator `go get github.com/semrush/zenrpc/v2/zenrpc`
-  1. Import `github.com/semrush/zenrpc/v2` into our code with rpc service.
+  1. Import `github.com/semrush/zenrpc/v2` into your code with rpc service.
   1. Add trailing comment `//zenrpc` to your service or embed `zenrpc.Service` into your service struct.
   1. Write your funcs almost as usual.
-  1. Do not forget run `go generate` or `zenrpc` for magic
+  1. Do not forget to run `go generate` or `zenrpc` for magic
 
 ### Accepted Method Signatures
 
@@ -51,7 +51,7 @@ func (as ArithService) Sum(ctx context.Context, a, b int) (bool, *zenrpc.Error) 
 	return true, zenrpc.NewStringError(a+b, r.Host)
 }
 
-// Multiply multiples two digits and returns result.
+// Multiply multiplies two digits and returns result.
 func (as ArithService) Multiply(a, b int) int {
 	return a * b
 }

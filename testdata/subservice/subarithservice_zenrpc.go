@@ -367,7 +367,7 @@ func (SubArithService) SMD() smd.ServiceInfo {
 				},
 			},
 			"Multiply": {
-				Description: `Multiply multiples two digits and returns result.`,
+				Description: `Multiply multiplies two digits and returns result.`,
 				Parameters: []smd.JSONSchema{
 					{
 						Name:        "a",
@@ -506,7 +506,7 @@ func (SubArithService) SMD() smd.ServiceInfo {
 	}
 }
 
-// Invoke is as generated code from zenrpc cmd
+// Invoke is generated code from zenrpc cmd
 func (s SubArithService) Invoke(ctx context.Context, method string, params json.RawMessage) zenrpc.Response {
 	resp := zenrpc.Response{}
 	var err error

@@ -188,7 +188,7 @@ func (ArithService) SMD() smd.ServiceInfo {
 				},
 			},
 			"Multiply": {
-				Description: `Multiply multiples two digits and returns result.`,
+				Description: `Multiply multiplies two digits and returns result.`,
 				Parameters: []smd.JSONSchema{
 					{
 						Name:        "a",
@@ -327,7 +327,7 @@ func (ArithService) SMD() smd.ServiceInfo {
 	}
 }
 
-// Invoke is as generated code from zenrpc cmd
+// Invoke is generated code from zenrpc cmd
 func (s ArithService) Invoke(ctx context.Context, method string, params json.RawMessage) zenrpc.Response {
 	resp := zenrpc.Response{}
 	var err error
@@ -760,7 +760,7 @@ func (CatalogueService) SMD() smd.ServiceInfo {
 	}
 }
 
-// Invoke is as generated code from zenrpc cmd
+// Invoke is generated code from zenrpc cmd
 func (s CatalogueService) Invoke(ctx context.Context, method string, params json.RawMessage) zenrpc.Response {
 	resp := zenrpc.Response{}
 	var err error
@@ -1247,7 +1247,7 @@ func (PhoneBook) SMD() smd.ServiceInfo {
 	}
 }
 
-// Invoke is as generated code from zenrpc cmd
+// Invoke is generated code from zenrpc cmd
 func (s PhoneBook) Invoke(ctx context.Context, method string, params json.RawMessage) zenrpc.Response {
 	resp := zenrpc.Response{}
 	var err error
@@ -1492,7 +1492,7 @@ func (PrintService) SMD() smd.ServiceInfo {
 	}
 }
 
-// Invoke is as generated code from zenrpc cmd
+// Invoke is generated code from zenrpc cmd
 func (s PrintService) Invoke(ctx context.Context, method string, params json.RawMessage) zenrpc.Response {
 	resp := zenrpc.Response{}
 	var err error

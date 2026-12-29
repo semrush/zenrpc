@@ -11,7 +11,7 @@ const (
 	ParseError = -32700
 
 	// InvalidRequest is error code defined by JSON-RPC 2.0 spec.
-	// The JSON sent is not as valid Request object.
+	// The JSON sent is not a valid Request object.
 	InvalidRequest = -32600
 
 	// MethodNotFound is error code defined by JSON-RPC 2.0 spec.
@@ -55,13 +55,13 @@ type Request struct {
 	// A String specifying the version of the JSON-RPC protocol. MUST be exactly "2.0".
 	Version string `json:"jsonrpc"`
 
-	// An identifier established by the Client that MUST contain as String, Number, or NULL value if included.
-	// If it is not included it is assumed to be as notification.
+	// An identifier established by the Client that MUST contain a String, Number, or NULL value if included.
+	// If it is not included it is assumed to be a notification.
 	// The value SHOULD normally not be Null [1] and Numbers SHOULD NOT contain fractional parts.
 	ID *json.RawMessage `json:"id"`
 
 	// A String containing the name of the method to be invoked.
-	// Method names that begin with the word rpc followed by as period character (U+002E or ASCII 46)
+	// Method names that begin with the word rpc followed by a period character (U+002E or ASCII 46)
 	// are reserved for rpc-internal methods and extensions and MUST NOT be used for anything else.
 	Method string `json:"method"`
 
@@ -114,8 +114,8 @@ type Error struct {
 	// This MUST be an integer.
 	Code int `json:"code"`
 
-	// A String providing as short description of the error.
-	// The message SHOULD be limited to as concise single sentence.
+	// A String providing a short description of the error.
+	// The message SHOULD be limited to a concise single sentence.
 	Message string `json:"message"`
 
 	// A Primitive or Structured value that contains additional information about the error.
@@ -127,7 +127,7 @@ type Error struct {
 	Err error `json:"-"`
 }
 
-// NewStringError makes a JSON-RPC with given code and message.
+// NewStringError makes a JSON-RPC error with given code and message.
 func NewStringError(code int, message string) *Error {
 	return &Error{Code: code, Message: message}
 }
