@@ -127,7 +127,7 @@ var RPC = struct {
 		}
 	}
 
-	// Invoke is as generated code from zenrpc cmd
+	// Invoke is generated code from zenrpc cmd
 	func (s {{.Name}}) Invoke(ctx context.Context, method string, params json.RawMessage) zenrpc.Response {
 		resp := zenrpc.Response{}
 		{{ if .HasErrorVariable }}var err error{{ end }}
